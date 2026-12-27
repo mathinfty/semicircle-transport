@@ -1,0 +1,1474 @@
+% PART 0
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{18,71,112}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,pdftitle={Quadratic transport expansions for free and finite free sums}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\W}{W_2}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\rootlist}{\operatorname{roots}}
+\title{\bfseries Quadratic transport expansions for\\ free and finite free sums}
+\author{Anonymous research draft}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the quantiles of a free sum when the input laws are close
+in quadratic Wasserstein distance to semicircles of total variance
+one. The linear approximation can miss a first-order contribution
+from a small amount of mass far from the support. We give that
+contribution explicitly. After subtracting it and the linear term,
+the error is quadratic in $L^2$, even for unbounded inputs. We obtain
+the optimal powers in every $L^r$, including $L^\infty$. A uniform
+finite-degree theorem gives the corresponding approximation to the
+whole ordered vector of roots of a finite free sum. The constants
+allow arbitrarily many summands, including blocks based at point
+masses. We also determine the worst local contraction factor with a
+support constraint and the asymptotic radius of the largest Hermite
+neighborhood for a prescribed finite free contraction.
+\end{abstract}
+
+\section{Free addition near the semicircle}\label{s:main}
+Let $\sigma$ be the standard semicircle law, with density
+$\sqrt{4-x^2}/(2\pi)$ on $[-2,2]$. Write $D_b\mu$ for the image of
+a law $\mu$ under $x\mapsto bx$, and $\sigma_a=D_a\sigma$. We use
+the increasing quantile $Q_\mu$ on $(0,1)$ and
+$\W(\mu,\nu)=\|Q_\mu-Q_\nu\|_{L^2(0,1)}$. All input laws have finite
+second moments. Write $\boxplus$ for free additive convolution.
+
+Fix $0<p<1$. In the main theorems the number of inputs $m$ is
+arbitrary, and the reference scales satisfy
+\begin{equation}\label{eq:scales}
+                   0\le a_j\le p,\qquad \sum_{j=1}^m a_j^2=1 .
+\end{equation}
+The sum of the reference laws is $\sigma$. Put
+\[
+ Y=\mu_1\boxplus\cdots\boxplus\mu_m,\qquad
+ d_j=Q_{\mu_j}-a_jQ_\sigma,\qquad
+ \eps^2=\sum_j\W(\mu_j,\sigma_{a_j})^2=\sum_j\|d_j\|_2^2.
+\]
+The first term in the approximation is
+$\cA d=\sum_j P_{a_j}d_j$. Here the operator $P_b$ on $L^2(0,1)$
+has the orthonormal eigenbasis
+\[
+ e_k=U_k(Q_\sigma/2),\qquad P_b e_k=b^k e_k\quad(k\ge0),
+\]
+where $U_k(\cos t)=\sin((k+1)t)/\sin t$ and $0^0=1$.
+In particular $P_0$ takes the mean. The basis property follows by
+the change of variable $x=2\cos t$. We also use $P_b$ for $-1<b<0$.
+
+\paragraph{The additional term.}
+For $0\le a<1$ and $s\in\R$ set
+\begin{equation}\label{eq:Gamma}
+ \Gamma_a(s)=
+ \begin{cases}
+  0,& |s|\le1+a^2,\\
+  \sgn(s)(v+v^{-1}-2),&
+       |s|>1+a^2,\quad v=(|s|+\sqrt{s^2-4a^2})/2 .
+ \end{cases}
+\end{equation}
+Thus $v>1$ solves $|s|=v+a^2/v$ on the active branch.
+The displacement is measured from the nearest edge of the output
+semicircle. The function is nondecreasing and $1$-Lipschitz, since
+its derivative on the active branch is $(1-v^{-2})/(1-a^2 v^{-2})$.
+It vanishes on a neighborhood of $[-2a,2a]$ of width $(1-a)^2$.
+Combine the nonzero displacements from all inputs into a single law
+by filling the remaining mass at zero,
+\begin{equation}\label{eq:outlaw}
+             \nu=\sum_{j=1}^m(\Gamma_{a_j})_\#\mu_j-(m-1)\delta_0 .
+\end{equation}
+Indeed the sum of the nonzero masses is at most
+$\eps^2/(1-p)^4$, so this is a probability for small $\eps$.
+We have $\|Q_\nu\|_2\le\eps$ and $\|Q_\nu\|_1\le\eps^2/(1-p)^2$.
+
+\begin{theorem}[Free sums]\label{th:free}
+There exist $c,C>0$ depending only on $p$ such that, for
+$\eps\le c$ under \eqref{eq:scales}, the remainder
+\[
+                 E=Q_Y-Q_\sigma-\cA d-Q_\nu
+\]
+satisfies
+\begin{equation}\label{eq:free}
+ \|E\|_2\le C\eps^2,\qquad \|E\|_\infty\le C\eps .
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:free-energy}
+ \left|\W(Y,\sigma)^2-\|\cA d\|_2^2-
+                  \sum_j\int\Gamma_{a_j}(s)^2\,\dd\mu_j(s)\right|
+       \le C\eps^3 .
+\end{equation}
+For $1\le r\le\infty$ the power in
+$\|E\|_r\le C\eps^{1+\min\{1,2/r\}}$ is optimal, for every fixed admissible
+family of scales.
+\end{theorem}
+
+The error is bounded even when the individual quantiles are unbounded.
+The expansion is uniform as both the laws and the directions of
+approach vary. In particular, the nonlinear term can have the same
+$L^2$ size as the perturbation. A small atom beyond the threshold
+illustrates why the derivative on each fixed smooth direction does
+not give a uniform approximation by itself.
+
+No centering is required in the theorem. The possibly large common
+output translation $\tau=\sum_j\int_0^1 d_j$ is already contained
+in $\cA d$, and $Q_Y-Q_\sigma$ has the same mean. For example, when
+adding centered noise to $\sigma$, split $\sigma$ into two reference
+semicircles of scale $1/\sqrt2$ and give each noise term reference
+scale zero. Then $\eps^2$ is the sum of the noise variances, the
+linear term is zero and the threshold in every noise term is one.
+In particular the result distinguishes noise of small support from
+rare displacements of fixed size.
+
+% PART 1
+\subsection{The finite theorem}
+
+For a list $x$ of length $n\ge3$ let $\pi_x(Z)=\prod_i(Z-x_i)$.
+Finite free addition is the associative operation on monic
+polynomials of degree $n$ given by
+\[
+ (\pi_x\boxplus_n \pi_y)(Z)=
+       \frac1{n!}\sum_{\pi\in S_n}\prod_i(Z-x_i-y_{\pi(i)}).
+\]
+It preserves real-rootedness \cite{Wal,MSS}. For an array $X$ of
+$m$ real lists of length $n$ write
+\[
+ q(Z;X)=\mathop{\boxplus_n}_{j=1}^m\pi_{X^{(j)}}(Z),\qquad
+ F(X)=\rootlist q(\,\cdot\,;X)
+\]
+in increasing order with multiplicities. The formula can be
+iterated by independently permuting all lists and taking the
+expected product of the resulting $n$ linear factors. In particular
+$q$ is symmetric within each block and affine in every single
+coordinate. The sum of its roots is the sum of all input entries.
+Shifting a block translates every output root by the same amount.
+
+Use the Hermite polynomial in semicircle units,
+\[
+ H(Z)=\exp(-\partial_Z^2/(2n))Z^n,\qquad
+ \xi=\rootlist H,\qquad \Xi=(a_1\xi,\ldots,a_m\xi).
+\]
+Then $F(\Xi)=\xi$. Put
+\begin{equation}\label{eq:inputs}
+ D=X-\Xi,\quad U=\|D\|_2,\quad \eps=U/\sqrt n,\quad
+ \tau=\frac1n\sum_{j,i}D_i^{(j)},\quad A=DF(\Xi).
+\end{equation}
+On arrays and lists, norms without further indication are counting
+norms. Write $\|z\|_{r,n}=(\sum_i|z_i|^r/n)^{1/r}$ for a normalized
+norm, with the usual interpretation at infinity.
+For each $X_i^{(j)}$ take $\Gamma_{a_j}(X_i^{(j)})$, discard zeros,
+pad the remaining list with zeros to length $n$, and sort it.
+Denote this list by $O$. As above this is defined for small $\eps$.
+
+\begin{theorem}[Finite sums]\label{th:fin}
+Under \eqref{eq:scales} there exist $c,C>0$ depending only on $p$
+such that, in every degree $n\ge3$ and for every real array with
+$\eps\le c$,
+\begin{align}
+ E_n&=F(X)-\xi-A D-O,\nonumber\\
+ \|E_n\|_{2,n}&\le C\eps^2,\qquad
+                         \|E_n\|_\infty\le C\eps,\label{eq:fin}\\
+ \left|\|F(X)-\xi\|_{2,n}^2-\|A D\|_{2,n}^2-
+                         \|O\|_{2,n}^2\right|&\le C\eps^3 .\label{eq:energy}
+\end{align}
+The lists need not be ordered or have distinct entries.
+With $L=2+C_0\eps$, $z=F(X)-\tau\one-
+\clip_{[-L,L]}(F(X)-\tau\one)$, one has for both signs and every rank
+\begin{equation}\label{eq:dom}
+                (\pm O_i-C_1\eps)_+\le(\pm z_i)_+\le(\pm O_i)_+ ,
+\end{equation}
+where $C_0,C_1$ also depend only on $p$.
+\end{theorem}
+
+Here clipping is coordinatewise projection onto the indicated interval.
+Thus the estimate accounts for coincident outliers and for roots in
+the transition to the edge. The rank statement will be proved with a
+background translation that differs from $\tau$ by $O(\eps^2)$, and
+then with $\tau$ itself.
+
+\paragraph{Strategy.}
+We first show that the roots of a polynomial described by a small
+logarithmic perturbation of the Hermite symbol can be labeled
+holomorphically, with a bound independent of the degree.
+An estimate for symmetric holomorphic functions then controls mixed
+derivatives in distinct input coordinates. We restore all large entries
+simultaneously by expanding the polynomial in the changed coordinates.
+A bound on the terms involving at least two changes determines its sign
+away from short threshold intervals. A single change moves the root
+count by at most one, so signs give a count, including multiplicities.
+Finally a squared-gap estimate controls the remaining ranks.
+Theorem~\ref{th:free} follows by approximating quantiles.
+
+\paragraph{Prior work.}
+The linear operator in Theorem~\ref{th:free} is consistent with the
+conditional expectation for a semicircular family
+\cite[Theorem~4.6]{BKS}. Anshelevich studied the linearized free
+central limit operator \cite{Ans} and a directional derivative
+of convolution via Cauchy transforms \cite[Lemma~19]{Ans2}. Hashemi \cite{Has}
+identified the geometric spectrum conjecturally and derived a
+conditional rate. Finite Hermite linearizations appear in
+\cite[Proposition~B.1]{HH} and in \cite{Er,Ma}.
+The inverse relation \eqref{eq:Gamma} and addition of multiplicities
+have precedents for spiked random matrices
+\cite{BBCF,CDFF,Thompson}. Infinitesimal free convolution and
+finite-rank perturbations were studied in \cite{BS,Sh}. For finite
+free sums, \cite[Theorem~4.8]{APV} relates the infinitesimal
+distribution to free subordination, including a correction for the
+background. These results provide context for the two terms in our
+formula. Our estimates concern the ordered vector and the quantile
+function in norm, uniformly over varying perturbations. In particular
+we allow unbounded inputs and an arbitrary number of changes subject
+to a quadratic budget.
+
+% PART 2
+\section{Hermite coordinates}
+
+Set $T=\partial_Z/n$. Put $(n)_k=n(n-1)\cdots(n-k+1)$ and $w_k=((n)_k/n^k)^{1/2}$, with
+$w_0=1$. For a single list $y$ define
+\[
+ P_y(z)=\sum_{k=0}^n(-1)^k e_k(y)z^k/w_k^2,\qquad
+ C_y=P_y\exp(nz^2/2),\qquad L_y=\log C_y .
+\]
+Here $e_k(y)$ is the elementary symmetric polynomial. We work modulo
+$z^{n+1}$. The logarithm has constant term zero. With this notation
+$\pi_y=P_y(T)Z^n=C_y(T)H$, and $C_\xi=1$. Expanding the permutation
+formula gives multiplication of symbols under additive convolution.
+In particular $P_{a\xi}(z)=\exp(-na^2 z^2/2)$, so $F(\Xi)=\xi$.
+Put $L_{a,y}=\log P_y+na^2z^2/2$. Thus $L_{1,y}=L_y$ and
+$q(Z;X)=\Psi(T)Z^n$ with
+\begin{equation}\label{eq:prod}
+ \Psi(z)=\prod_j P_{X^{(j)}}(z)
+     =\exp\left(-nz^2/2+\sum_j L_{a_j,X^{(j)}}(z)\right).
+\end{equation}
+Finite free cumulants and the analytic finite $R$-transform are
+studied in \cite{AP,AGP,AF}. Our use of the logarithm includes
+coefficients up to the degree of the polynomial.
+
+Let $\|\cdot\|_G$ denote $L^2$ norm for the Gaussian of variance $1/n$.
+For $H_j=\exp(-\partial_Z^2/(2n))Z^j$, we have
+$\|H_j\|_G^2=j!/n^j$ and $H_j'=jH_{j-1}$. Thus the polynomials
+$T^kH$ are mutually orthogonal, with $\|T^kH\|_G=w_k\|H\|_G$.
+Also for every complex polynomial $f$ of degree less than $n$,
+\begin{equation}\label{eq:quad}
+ \frac{\|f\|_G^2}{\|H\|_G^2}
+       = n\sum_i |f(\xi_i)/H'(\xi_i)|^2.
+\end{equation}
+Indeed the polynomials $H(Z)/(Z-\xi_i)$ are mutually orthogonal.
+Their pairwise products for distinct indices are multiples of $H$
+by polynomials of degree $n-2$. Their squared norms equal
+$n\|H\|_G^2$, by pairing with their sum $H'=n H_{n-1}$ and using
+monicity. Interpolation proves \eqref{eq:quad}.
+
+The Jacobi recurrence for $H_j$ has off-diagonal entries $\sqrt{j/n}$
+in the orthonormal basis. Hence $|\xi_i|\le2$. Its empirical root law
+converges weakly to the standard semicircle law $\sigma$, with density
+$\sqrt{4-Z^2}/(2\pi)$ on $[-2,2]$. For example, the normalized trace of
+an odd power of the Jacobi matrix vanishes. For the $2k$-th power it
+converges to $\binom{2k}{k}\int_0^1 s^k\,\dd s$, by summing the closed
+walks of length $2k$ on the tridiagonal matrix. These are the moments
+of $\sigma$. At every root, $H''-nZH'+n^2H=0$ and its derivative give
+\begin{equation}\label{eq:gaps}
+ \sum_{j\ne i}(\xi_i-\xi_j)^{-2}=
+       \frac{n(n-1)}3-\frac{n^2\xi_i^2}{12}\le n^2.
+\end{equation}
+In particular $|\xi_i-\xi_j|\ge |i-j|/n$.
+
+\paragraph{The differential.}
+Let $R_k(\xi_i)=(T^kH)(\xi_i)/(TH)(\xi_i)$ for $1\le k\le n$.
+By \eqref{eq:quad}, $R_k/w_k$ at the nodes form an orthonormal basis
+for the normalized counting inner product. At $\xi$, an infinitesimal
+change $\sum_{k=1}^n c_k T^kH$ of the monic polynomial induces the
+root velocity $-\sum_k c_k R_k/n$. These $c_k$ are exactly the
+coefficients of the differential of $L_y$. For $a\ne0$ we have
+$L_{a,a\xi+h}(z)=L_{\xi+h/a}(az)$, so the first variation in $h$
+on the $k$-th coefficient gains the factor $a^{k-1}$.
+The same holds for $a=0$ by polynomial continuity.
+Thus $A$ on block $j$ is symmetric with multipliers $a_j^{k-1}$
+on this basis. The first two lines are the constants and $\xi$,
+respectively. In particular
+\begin{equation}\label{eq:energyA}
+ \sum_l(AD)_l=n\tau,\qquad \|AD-\tau\one\|_2\le U ,
+\end{equation}
+since $\sum_j a_j^{2k-2}\le1$ for $k\ge2$.
+Differentiating the Hermite differential equation also gives
+\begin{equation}\label{eq:Rrec}
+ R_1=1,\quad R_2=x,\quad
+ R_{k+1}=xR_k-(1-(k-1)/n)R_{k-1}\quad(2\le k<n)
+\end{equation}
+at each node $x$.
+
+\paragraph{Constants.}
+We use $C,c$ for positive bounds which may change from line to line.
+Unless a dependence is specified, the constants in the estimates
+for the main theorems depend only on $p$. We write $f\asymp g$ if
+$c g\le f\le Cg$.
+
+% PART 3
+
+\section{Control of the logarithm in all degrees}\label{s:log}
+
+For $A(z)=\sum A_k z^k$ write
+\[
+ |A|_{\rho,l}=\sum_{k=0}^l |A_k|\rho^k,\qquad
+ \|A\|_\rho=\sum_{k=0}^n |A_k|w_k \rho^k .
+\]
+The first norm is submultiplicative modulo $z^{l+1}$. The second is
+submultiplicative modulo $z^{n+1}$ since $w_{i+j}\le w_iw_j$.
+
+
+\begin{lemma}\label{l:log}
+For each $0<\rho<1$ there are $\eta,C>0$ depending only on $\rho$
+such that for every complex list $y=\xi+d$ with
+$\|d\|_\infty\le\eta$ one has
+\[
+                 \|L_y\|_\rho\le C\sqrt n\,\|d\|_2 .
+\]
+Consequently, if $1<R<1/p$, there are $\eta_*,C_*>0$ depending
+only on $p,R$ such that
+\begin{equation}\label{eq:log}
+       \|L_{a,a\xi+h}\|_R\le C_* n
+     \quad (|a|\le p,\ \|h\|_\infty\le\eta_*).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $u=\|d\|_2$. We first control a fixed positive fraction of the coefficients.
+For $y(s)=\xi+sd$, $0\le s\le1$, abbreviate $P=P_{y(s)}$ and
+$L=L_{y(s)}$. Use dots for $s$ derivatives, primes for $z$ derivatives,
+and put $B=-P'/(nP)=z-L'/n$ modulo $z^n$.
+Define a deletion polynomial at the unchanged scale $n$ by
+\[
+ U_i(z)=\sum_{k=0}^{n-1}(-1)^k e_k((y_j(s))_{j\ne i})\frac{n^k}{(n-1)_k}z^k.
+\]
+Set $M_i=U_i/P$ and $\mathcal E=z\,d/dz$. Directly from elementary
+symmetric functions,
+\[
+ P=(1-y_i(s)z)U_i-\mathcal E U_i/n\pmod {z^n},\qquad
+ \partial_{y_i}P=-z U_i .
+\]
+Therefore
+\begin{align}
+ (1-y_i(s)z+zB)M_i-\mathcal E M_i/n &=1\pmod {z^n},\label{eq:M}\\
+ \dot L=-z\sum_i d_i M_i,\qquad
+ \dot B &=\frac1n\sum_i d_i(M_i+\mathcal E M_i).\label{eq:fl}
+\end{align}
+The first formula in \eqref{eq:fl} holds through degree $n$ and the
+second through degree $n-1$.
+
+Choose $\rho<\rho_1<\rho_0<1$, let $\beta=\rho_0-\rho_1$,
+$l=\lfloor\gamma n\rfloor$ and $\alpha=\rho_0-\beta s$.
+Use $|\cdot|=|\cdot|_{\alpha,l}$ in the following estimates.
+Write $U=|B-z|$ and $V=|\mathcal E(B-z)|$.
+The inverse of $1-\xi_i z+z^2$ has norm at most
+$K=(1-\rho_0)^{-2}$ by factoring into two geometric series.
+Put $\gamma=1/(10K)$ and assume $\eta\le\gamma$.
+As long as $U\le\gamma$, the operator on the left of \eqref{eq:M}
+differs from multiplication by $1-\xi_i z+z^2$ by an operator of norm
+at most $3\gamma$. Its inverse thus has norm at most $2K$.
+In particular $|M_i|\le2K$. Applying $\mathcal E$ to the equation
+and using the same inverse gives $|\mathcal E M_i|\le 4K^2(5+V)$,
+since $|\mathcal E(1-y_i(s)z+zB)|\le5+V$.
+
+The function $U$ is absolutely continuous. Differentiation for almost
+every $s$ gives
+\[
+ U'\le -\beta V+(u/\sqrt n)[2K+4K^2(5+V)],
+\]
+because $\alpha\le1$ and $\sum|d_i|\le\sqrt n\,u$. Since $u/\sqrt n\le\eta$, we can choose $\eta$ small enough that
+the coefficient of $V$ is nonpositive and
+$(u/\sqrt n)(2K+20K^2)<\gamma/2$. Starting from $U=0$ proves
+$U\le C_1 u/\sqrt n$ throughout the interval by a first hitting time
+argument. The constants $C_i$ here depend only on the chosen radii.
+For $L_0$ the truncation of $L_y$ through degree $l+1$, it follows that
+\begin{equation}\label{eq:low}
+                      |L_0|_{\rho_1,l+1}\le C_1\sqrt n\,u .
+\end{equation}
+
+It remains to control high degrees. We first estimate $C_y$ itself.
+Taking $f=\pi_y-H$ in \eqref{eq:quad} gives
+\[
+ f(\xi_i)/H'(\xi_i)=-d_i\prod_{j\ne i}\left(1-\frac{d_j}{\xi_i-\xi_j}\right).
+\]
+The modulus of the product is at most $\exp(n\theta(\eta))$ by
+\eqref{eq:gaps}, where
+\[
+ \frac2n\sum_{j=1}^n\log(1+n\eta/j)
+ \le 2\int_0^1\log(1+\eta/t)\,\dd t
+ =:\theta(\eta)\longrightarrow0\qquad(\eta\downarrow0).
+\]
+Orthogonality of the $T^k H$ and Cauchy--Schwarz give
+\[
+ \|C_y-1\|_{\rho_1}
+ \le (1-\rho_1^2)^{-1/2}\|f\|_G/\|H\|_G
+ \le C_2\sqrt n\,u\exp(n\theta(\eta)).
+\]
+The polynomial $A_0=C_y\exp(-L_0)-1$ vanishes through degree $l+1$.
+By submultiplicativity and \eqref{eq:low},
+\[
+ \|A_0\|_\rho
+ \le \left(\frac{\rho}{\rho_1}\right)^{l+2}
+   \big(\|C_y-1\|_{\rho_1}+\|L_0\|_{\rho_1}\big)
+                          \exp(\|L_0\|_{\rho_1})
+ \le C_3\sqrt n\,u e^{-cn}.
+\]
+For the last step fix $\gamma$ and the radii before shrinking
+$\eta$ so that $\theta(\eta)+C_1\eta<(\gamma/2)\log(\rho_1/\rho)$.
+By $\sqrt n\,u\le n\eta$ we can shrink $\eta$ further to make
+$\|A_0\|_\rho\le1/2$ simultaneously in all degrees.
+Now $L_y=L_0+\log(1+A_0)$ and
+$\|\log(1+A_0)\|_\rho\le2\|A_0\|_\rho$.
+
+Finally fix $p<a_*<1/R$ and take $\rho=a_*R$. On the complex
+circle $|a|=a_*$ use $L_{a,a\xi+h}(z)=L_{\xi+h/a}(az)$ and
+$\eta_*=a_*\eta$. This gives \eqref{eq:log} on the circle.
+The coefficients are polynomials in $a$, so the maximum principle
+for the norm gives the bound throughout the disc, including at zero.
+\end{proof}
+
+% PART 4
+\section{A holomorphic ball of output symbols}\label{s:analytic}
+
+For $R>1$ and a polynomial $\ell(z)=\sum_{k=1}^n\ell_k z^k$, set
+\[
+ q_\ell(Z)=\Psi(T)Z^n,\qquad \Psi(z)=\exp(-nz^2/2+\ell(z)).
+\]
+\begin{lemma}\label{l:analytic}
+There is $c_R>0$ such that for $\|\ell\|_R<c_R n$ the zeros of
+$q_\ell$ are simple and have holomorphic labels $\cY(\ell)$ with
+$\cY(0)=\xi$. They are bounded in maximum norm by $3$ and agree
+with increasing order for real $\ell$. For $\|\ell\|_R\le c_R n/2$
+and every $r\ge1$,
+\begin{equation}\label{eq:Yder}
+ \|D^r\cY(\ell)[h_1,\ldots,h_r]\|_\infty
+                  \le r!(C_R/n)^r\prod_{i=1}^r\|h_i\|_R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $1/R<t<1$. Put $s=\|\ell\|_R/n$ and write
+\[
+ -\Psi'(z)/(n\Psi(z))=z+\sum_{j=0}^{n-1} b_j z^j\pmod{z^n},
+ \qquad b_j=-(j+1)\ell_{j+1}/n .
+\]
+Index the rows and columns from $0$ to $n-1$. Define a weighted shift
+$S$ by $S_{k-1,k}=\sqrt{1-k/n}$ for $1\le k<n$ with all other
+entries zero, and set
+\[
+ J=S+S^*,\qquad E=\sum_{j=0}^{n-1} b_j S^j,\qquad
+ W=\diag(1,t,\ldots,t^{n-1}).
+\]
+The norm of $S^j$ equals $w_{j+1}$ because the weights decrease.
+Consequently
+\begin{equation}\label{eq:Es}
+ \sum_{j=0}^{n-1}(1+j)|b_j|t^{-j}w_{j+1}
+  =\frac{t}{n}\sum_{k=1}^n k^2(tR)^{-k}|\ell_k|R^k w_k
+  \le C_R s .
+\end{equation}
+This bounds the norms of $E$ and $E_t=WEW^{-1}$.
+For small fixed $\lambda>0$ such that $Rt\sqrt{1-\lambda}>1$,
+write $P(z)=\sum_{0\le j<\lambda n}b_j t^{-j}z^j$. Then
+\begin{equation}\label{eq:poly}
+ \sum_{0\le j<\lambda n}j|b_j|t^{-j}\le C_R s,\qquad
+ \|E_t-P(S)\|_{\op}\le C_R e^{-c n}s .
+\end{equation}
+The first bound uses $w_{j+1}\ge(1-\lambda)^{j/2}$ at low degrees.
+The second follows from the exponential decay in \eqref{eq:Es}.
+Let $V_k(Z)=T^{k+1}q_\ell(Z)/w_{k+1}$ for $0\le k<n$. Then
+\begin{equation}\label{eq:jet}
+                       (ZI-J-E)V(Z)=q_\ell(Z)e_0 .
+\end{equation}
+Indeed $[T,Z]=1/n$ and $ZT Z^n=Z^n$ give
+$ZTq_\ell=q_\ell-(\Psi'/n\Psi)(T)Tq_\ell$. Applying $T^k$ and dividing
+by $w_{k+1}$ gives \eqref{eq:jet}.
+In particular $V_{n-1}$ is a nonzero constant, so every zero of
+$q_\ell$ is an eigenvalue of $J+E$. Since $J$ is Hermitian of norm at most two,
+each such zero has modulus at most $2+C_R s$.
+
+For simplicity, use the similarity transform
+$B=WJW^{-1}=S/t+tS^*$ and the exact commutator
+\[
+ B^*B-BB^*=(t^{-2}-t^2)(I/n-e_0e_0^*).
+\]
+A multiple zero $z$ would give a unit vector $v$ proportional
+to $WV(z)$ with $v_0=0$ and $(B+E_t)v=zv$.
+Write $\alpha(M)=\|(I-vv^*)Mv\|_2$. Then
+\[
+ \alpha(B)^2-\alpha(B^*)^2
+     =v^*(B^*B-BB^*)v=(t^{-2}-t^2)/n.
+\]
+Since $S=(t^{-1}B-t B^*)/(t^{-2}-t^2)$ we have
+$\alpha(S)\le \alpha(B)/(t^{-1}-t)$.
+Writing $\zeta=v^*Sv$, telescoping gives
+$\|(S^j-\zeta^j I)v\|_2\le j\alpha(S)$ as
+$|\zeta|,\|S\|_{\op}\le1$. Hence \eqref{eq:poly} implies
+\[
+ \sqrt{(t^{-2}-t^2)/n}\le\alpha(B)=\alpha(E_t)
+ \le C_R s\bigl(\alpha(B)+e^{-cn}\bigr).
+\]
+This is impossible for sufficiently small $s$ uniformly in $n$.
+In particular the projected commutator estimate absorbs the low
+degrees without requiring the perturbation to fit inside a root gap.
+
+The simple zeros admit holomorphic labels on the ball by continuation
+on a simply connected domain. The labels keep their real order along
+every real segment from zero. Apply Cauchy's estimate on
+$\ell+\sum_i z_i h_i$ with $|z_i|=c_R n/(4r\|h_i\|_R)$ for nonzero
+directions, and use $r^r\le e^r r!$ to obtain \eqref{eq:Yder}.
+\end{proof}
+
+% PART 5
+\section{Mixed derivatives and the background roots}\label{s:regular}
+
+An estimate for analytic functions symmetric in many nearby variables
+will allow us to handle a growing number of exceptional entries. We
+apply it separately to each input symbol, so the number of summands
+will not enter the constants.
+
+\begin{lemma}\label{l:colors}
+Partition $n$ coordinates into groups of at least $4\alpha n$
+elements. For each group choose a common center in $\C$.
+Let $f$ be holomorphic and bounded by one in norm on the product
+of discs of fixed radius $3b>0$ about these centers, with values in
+a finite-dimensional complex normed space. Suppose $f$ is invariant
+under permutations in each group. On the product of discs of radius
+$b/2$, for $I$ a set of $r\le\alpha n$ distinct coordinates,
+\[
+               \|\partial_I f\|\le r!(C/n)^r
+\]
+where $C$ depends only on $\alpha,b$. On the product of discs of radius $b/4$
+we also have $\|\partial_i^2 f\|\le C/n$. The bounds for one
+or two derivatives hold even if $\alpha n<2$.
+\end{lemma}
+\begin{proof}
+Take each $X_i$ within $b/2$ of its group center. Choose $z_i$
+independently on the circle of radius $b$ about that center, using
+the Poisson measure with pole $X_i$. Their densities $w_i$ relative to uniform
+probability are between $1/3$ and $3$. For any injection $\psi$
+of $I$ into its complement respecting the groups, the Poisson
+formula and interchanging each $i$ with $\psi(i)$ give
+\[
+ \partial_I f(X)=
+ {\mathbb E}\left[\partial_{\psi(I)}f(z)
+           \prod_{i\in I}v_{i,\psi(i)}\right],\qquad
+ v_{ij}=\frac{w_j(z_i)w_i(z_j)}{w_i(z_i)w_j(z_j)} .
+\]
+There are at least $(2\alpha n)^r$ such injections.
+
+At fixed $z$, independently color each index outside $I$ uniformly
+by an element of $I$. Let $V_i$ have component $v_{ij}$ at index
+$j$ if $j$ is in the group of $i$ and has color $i$, and zero
+elsewhere. These vectors have disjoint supports and bounded entries.
+The function $f(z+\sum_{i\in I}t_i V_i)$ is bounded on a polydisc
+in the $t_i$ of fixed radius. Its coefficient of $\prod_i t_i$ is
+at most $C^r$ in norm by Cauchy's estimate. On averaging over colors
+this coefficient is $r^{-r}$ times the sum of the integrands above
+over all injections. Dividing by the number of injections and using
+$r^r\le e^r r!$ proves the first estimate. Shrink the inner
+polydisc once more and apply Cauchy to a first derivative for the
+repeated index estimate. The finitely many smaller degrees are
+covered by increasing the constants.
+\end{proof}
+
+
+Fix $1<R<1/p$. Use $L^\circ_{a,x}$ for $L_{a,x}$ with its linear
+coefficient removed. We claim that whenever $0\le a\le p$ and
+$\|x-a\xi\|_\infty\le 4\delta$ for sufficiently small fixed $\delta$,
+\begin{align}
+ \|\partial_I L_{a,x}\|_R&\le n r!(C/n)^r
+             &&(1\le r=|I|\le\alpha n), \label{eq:Ldel}\\
+ \|\partial_i\partial_l L_{a,x}\|_R&\le C(\one_{i=l}+1/n),
+ & \|\partial_i L^\circ_{a,a\xi}\|_R&\le C a . \label{eq:Ldel2}
+\end{align}
+The first estimate includes $r=1,2$ in all degrees. Indeed subdivide
+$[-2,2]$ into fixed short intervals of positive length. Group the
+coordinates according to the interval containing $\xi_i$ and take
+the interval midpoint multiplied by $a$ as the corresponding center.
+Each group has size at least $4\alpha n$ for small fixed $\alpha$
+and all large $n$, by convergence to $\sigma$. Choose $b$ small
+in terms of $\eta_*$ in \eqref{eq:log}, then the intervals short,
+then $\delta$ small. The outer polydisc is contained in the domain
+of \eqref{eq:log} and the lists in question are in the inner one.
+Apply Lemma~\ref{l:colors} to $L_{a,x}/(C_*n)$.
+For the finitely many smaller degrees use ordinary Cauchy estimates,
+enlarging $C$ as necessary. For the last estimate in \eqref{eq:Ldel2},
+$\partial_i L_{a,a\xi}^\circ$ depends holomorphically on the scale
+$a$, vanishes at zero, and is uniformly bounded on a slightly
+larger disc $|a|\le p'<1/R$ by the same argument with complex
+centers. This gives the factor $a$.
+
+\subsection{Expansion on the background}
+Set $\Lambda(X)=\sum_j L^\circ_{a_j,X^{(j)}}$.
+If $\|D\|_\infty\le 4\delta$, \eqref{eq:Ldel2} and Taylor's formula give
+\begin{equation}\label{eq:sumL}
+ \|D\Lambda(\Xi)[D]\|_R\le C\sqrt n\,U,\qquad
+ \|\Lambda(X)-D\Lambda(\Xi)[D]\|_R\le C U^2 .
+\end{equation}
+Here $D\Lambda$ denotes the differential. Indeed,
+$\sum_j a_j\|D^{(j)}\|_1\le\sqrt n\,U$ by Cauchy--Schwarz.
+For the second bound sum
+$C(\|D^{(j)}\|_2^2+\|D^{(j)}\|_1^2/n)$ over blocks.
+The removed linear term is $-n\tau z$ and acts by translation.
+When $\eps\le c$ for sufficiently small $c$, \eqref{eq:sumL}
+puts $\Lambda(X)$ inside the half-ball of Lemma~\ref{l:analytic}.
+Consequently the labels
+\[
+             f(X)=\tau\one+\cY(\Lambda(X))
+\]
+are holomorphic there and agree with $F(X)$ on real inputs.
+Equations \eqref{eq:Yder} and \eqref{eq:sumL} imply
+\begin{equation}\label{eq:reg0}
+ \|f(X)-\xi-A D\|_\infty\le C\eps^2,\qquad
+ \|A D-\tau\one\|_\infty\le C\eps.
+\end{equation}
+The linear bound holds for every $D$ by homogeneity.
+
+For any $r$ distinct coordinates of the full array,
+\begin{equation}\label{eq:mixed}
+ \|\partial_I f(X)\|_\infty\le r!(C/n)^r\quad(1\le r\le\alpha n),
+ \qquad
+ \|\partial_i^2 f(X)\|_\infty\le C/n .
+\end{equation}
+Again the first two orders hold in all degrees. For the first bound,
+in a partition of $I$ into $v$ blocks $B$, each derivative
+$\partial_B\Lambda$ vanishes unless its indices belong to a single
+input list. By \eqref{eq:Yder} and \eqref{eq:Ldel} the contribution to
+the chain rule is at most
+$v!\,(C/n)^r\prod_B |B|!$, increasing $C$ to absorb an exponential
+in $v$. The sum of $v!\prod_B|B|!$ over partitions with $v$ blocks is
+$r!\binom{r-1}{v-1}$ by counting ordered compositions.
+Sum over $v$ and include the linear translation. For a repeated
+derivative use \eqref{eq:Ldel2}.
+
+We will need two refinements. First,
+\begin{equation}\label{eq:reglip}
+          |(AD)_l-(AD)_r|\le C\eps\,|\xi_l-\xi_r|.
+\end{equation}
+In block $j$ interchange coordinates $l,r$ of the reference input
+and compare the first partial derivative at the two arrays. When
+$a_j|\xi_l-\xi_r|$ is small enough, the whole segment is in the
+domain of \eqref{eq:mixed}. Permutation invariance and the second
+derivative bounds give a difference between these two columns of
+$A$ of at most $C a_j|\xi_l-\xi_r|/n$ entrywise.
+For larger gaps use the first derivative bound alone. By symmetry
+of each block of $A$ this is also a bound on row differences.
+Sum against $D$ using $\sum a_j\|D^{(j)}\|_1\le\sqrt n\,U$.
+
+Second, if $D_i=0$ for a particular coordinate in block $j$, then
+\begin{equation}\label{eq:unchanged}
+        \|\partial_i f(X)-\partial_i f(\Xi)\|_\infty
+                                      \le C\eps/n .
+\end{equation}
+Indeed $\partial_i\Lambda$ changes by at most
+$C\|D^{(j)}\|_1/n\le C\eps$ in symbol norm by \eqref{eq:Ldel}, and
+the differential of $\cY$ changes by at most $C\eps/n$ by
+\eqref{eq:sumL} and \eqref{eq:Yder}. This use of the block structure
+avoids a factor growing with the number of inputs.
+
+% PART 6
+\section{The threshold for changing an input root}\label{s:threshold}
+
+We return to a real array as in Theorem~\ref{th:fin}. Fix the
+constant $\delta$ of Section~\ref{s:regular}, decreased if necessary
+so that $2\delta<(1-p)^2$. Mark every coordinate with $|D_i|>\delta$,
+using a single index $i$ for a pair of input labels and writing $j(i)$
+for its block. Reset the marked coordinates to their reference
+values and denote the resulting array by $X^0$. Write $X=X^0+h$
+and $k$ for the number of marks. Only marked entries can have
+nonzero excursions. We have
+\begin{equation}\label{eq:budget}
+       k\le U^2/\delta^2,\qquad
+       \sum_i(|h_i|+h_i^2)\le C n\eps^2 .
+\end{equation}
+Take $\eps$ small enough that $k\le\alpha n$.
+Write $\tau_0=n^{-1}\sum_{j,i}(X^0-\Xi)^{(j)}_i$ and
+\[
+ y=F(X)-\tau_0\one,\qquad y^0=f(X^0)-\tau_0\one,\qquad
+ Q(Z;X')=q(Z+\tau_0;X').
+\]
+The shift in $Q$ remains fixed when differentiating or changing $X'$.
+By \eqref{eq:reg0}, \eqref{eq:mixed} and \eqref{eq:budget},
+\begin{equation}\label{eq:back}
+ |\tau-\tau_0|\le C\eps^2,\qquad
+ y^0=\xi+(AD-\tau\one)+O_\infty(\eps^2),\qquad
+ \|y^0-\xi\|_\infty\le C\eps ,
+\end{equation}
+where $O_\infty$ bounds the maximum norm. In fact the omitted linear
+columns cost at most $C\|h\|_1/n$.
+For $k=0$ the vector bounds and the rank estimate follow at once.
+Until the energy calculation assume $k\ge1$, so $1/n\le C\eps^2$.
+
+Fix $Z=2+d>2+C_0\eps$, put $R=\max(1,d)$,
+$\rho=\min(1,d)$ and $g=(Z-\sqrt{Z^2-4})/2$.
+From here on $R$ is a scale for the spectral parameter.
+Take $C_0$ large enough that $Z-y_l^0\ge(Z-\xi_l)/2$.
+For a marked coordinate $i$ in block $j$ put
+\[
+ e_i=X_i^0=\Xi_i,\quad
+ m_i=-\partial_i\log Q(Z;X^0),\quad
+ \phi_j(Z)=Z-(1-a_j^2)g .
+\]
+Changing only this coordinate by $h_i$ multiplies the polynomial
+value by $1-h_i m_i$. We claim that
+\begin{equation}\label{eq:mark}
+ m_i\asymp R^{-1},\qquad
+ \left|m_i^{-1}-(\phi_j(Z)-e_i)\right|
+       \le C\eps/\sqrt\rho,\qquad
+ \phi_j'(Z)\asymp 1/\sqrt\rho .
+\end{equation}
+Constants in these estimates remain valid if $C_0$ is increased.
+
+Write $G_H=H'/(nH)$ for the normalized Hermite resolvent. The
+Hermite equation gives $G_H^2-Z G_H+1=-G_H'/n$. Its coefficients
+in $1/Z$ are bounded term by term by those of $g$. Indeed the
+moments $\mu_l=n^{-1}\sum_i\xi_i^l$ have $\mu_0=1,\mu_1=0$ and
+\[
+ \mu_{l+2}=\sum_{v=0}^{l}\mu_v\mu_{l-v}-(l+1)\mu_l/n,
+\]
+and are nonnegative by symmetry. The recurrence for $g$ lacks
+the subtraction. Thus
+\[
+ 0<G_H\le g\asymp R^{-1},\qquad
+ 0<-G_H'\le -g'\asymp (R^2\sqrt\rho)^{-1},\qquad
+ |G_H-g|\le C/(nR^3\rho).
+\]
+For the last estimate use
+$(G_H-g)(G_H-1/g)=-G_H'/n$ and
+$1/g-G_H\ge\sqrt{Z^2-4}\asymp R\sqrt\rho$.
+
+Define $m_i^H=-\partial_i\log q(Z;\Xi)$ using the unshifted
+polynomial, and take its derivatives with $Z$ held fixed. We have
+\[
+ m_i^H=\sum_l\frac{\partial_i f_l(\Xi)}{Z-\xi_l},
+ \qquad m_i=\sum_l\frac{\partial_i f_l(X^0)}{Z-y_l^0},
+ \qquad\sum_l\partial_i f_l=1 .
+\]
+For a bounded direction $b$ in a single block, $\|b\|_\infty\le4$,
+\begin{equation}\label{eq:mark-err}
+ |D_b m_i^H|\le C/(R^2\sqrt\rho),\qquad
+ |m_i-m_i^H|\le C\eps/(R^2\sqrt\rho).
+\end{equation}
+Indeed $|D_b\partial_i f_l|\le C/n$ by \eqref{eq:mixed} and
+$|D_b f_l|\le C$. For differentiated numerators subtract $1/Z$
+from $(Z-\xi_l)^{-1}$ since their derivatives sum to zero.
+The cost is at most $C G_H/Z$. Differentiating denominators costs at
+most $C(-G_H')$. For the difference use \eqref{eq:unchanged} on
+the numerators with the same subtraction, and \eqref{eq:back} on
+the denominators.
+
+For clarity, set $M_i=-\partial_i\log q(Z;X')$ for a variable
+array $X'$ near $\Xi$. Symmetry and separate affinity in block
+$j$ imply for $r$ in that block
+\[
+ M_i-M_r=(X'_i-X'_r)(M_i M_r-\partial_r M_i).
+\]
+Indeed $\partial_i q-\partial_r q=(X'_r-X'_i)\partial_i\partial_r q$
+for $r\ne i$. At $\Xi$, summing the identity gives
+\[
+ (1+a_j^2(ZG_H-1)-e_i G_H)m_i^H=G_H-\frac1n D_b m_i^H,
+ \qquad b_r=(e_i-\Xi_r)\one_{\{j(r)=j\}} .
+\]
+Here translation gives $\sum_{r\in j}m_r^H=n G_H$.
+Scaling block $j$ by $1+t$ scales the Hermite output by
+$\sqrt{1+a_j^2(2t+t^2)}$, whence
+$\sum_{r\in j}\Xi_r m_r^H=n a_j^2(ZG_H-1)$.
+The limiting denominator $1-e_i g+a_j^2g^2$ is at least
+$(1-p)^2$ since $|e_i|\le 2a_j$. Combining the previous bounds
+with $1/n\le C\eps^2$ and $\rho\ge\eps$ gives
+\[
+ m_i=\frac{g}{1-e_i g+a_j^2g^2}
+       +O\left(\frac{\eps}{R^2\sqrt\rho}\right).
+\]
+Since $Z=1/g+g$, taking reciprocals proves \eqref{eq:mark}.
+The derivative estimate follows from $\phi'_j=1-(1-a_j^2)g'$.
+
+% PART 7
+\section{Restoring the marked entries}\label{s:restore}
+
+For a set $I$ of $r\ge 2$ marked indices put
+$K_I=\partial_I\log Q(Z;X^0)$. Then
+\begin{equation}\label{eq:qtr-k}
+ |K_I|\le r! C^r n^{1-r} R^{-r}\rho^{1-r}.
+\end{equation}
+To prove this, expand $\log Q=\sum_l\log(Z+\tau_0-f_l)$ by the chain
+rule, using \eqref{eq:mixed}. A partition of $I$ into $v$ blocks $B$ contributes at most
+\[
+ (v-1)!\left(\prod_B |B|!\right)(C/n)^r
+                  \sum_l (Z-y_l^0)^{-v}.
+\]
+For $d\le1$ the last sum is at most $C^v n d^{1-v}$ by the
+bound for $G_H$. For fixed $v$ the sum of
+$(v-1)!\prod_B|B|!$ over the partitions is
+$r!\binom{r-1}{v-1}/v$, by counting ordered compositions.
+This proves \eqref{eq:qtr-k} for $d\le1$.
+For $3\le Z\le4$ and on the complex circle $|Z|=4$ the same
+argument bounds $|K_I|$ by $r! C^r n^{1-r}$. The coefficient
+of $Z^{-l}$ in $\log(Q(Z;X)/Z^n)$ is of degree at most $l$
+in $X$. Hence $K_I$ vanishes to order at least $r$ at infinity.
+Apply the maximum principle to $Z^r K_I$ in the exterior of that
+circle to finish the proof.
+
+Call an index good at $Z$ when
+\begin{equation}\label{eq:qtr-good}
+                |h_i-1/m_i|\ge M\varepsilon/\sqrt\rho .
+\end{equation}
+Here $M$ is a sufficiently large fixed constant.
+For a subset $S$ of the good marked indices let $h_S$ denote
+the displacement restricted to $S$. We claim
+\begin{equation}\label{eq:qtr-sign}
+ \operatorname{sgn} Q(Z;X^0+h_S)
+      =\prod_{i\in S}\operatorname{sgn}(1-h_i m_i).
+\end{equation}
+By separate affinity, the chain rule for the exponential gives
+\[
+ P(S):=\frac{Q(Z;X^0+h_S)}
+              {Q(Z;X^0)\prod_{i\in S}(1-h_i m_i)}
+       =\sum_{\mathcal D}\prod_{I\in\mathcal D} b_I,\qquad
+ b_I=K_I\prod_{i\in I}\frac{h_i}{1-h_i m_i}.
+\]
+The sum is over all collections of disjoint subsets of $S$ of
+size at least two, including the empty collection. Indeed after
+the nonsingleton blocks are selected each unused index contributes
+$1-h_i m_i$ on summing its two possibilities.
+
+For good marked indices set
+\[
+ B_i=\frac{|h_i|}{R|1-h_i m_i|},\qquad
+ B=\frac1{n\rho}\sum_{\text{good }i} B_i .
+\]
+By \eqref{eq:mark} and \eqref{eq:qtr-good},
+$B_i\le C(1+R\sqrt\rho/(M\varepsilon))$.
+For $|h_i|\le c'R$ with small fixed $c'$, we also have
+$B_i\le C|h_i|/R$. The number of remaining indices is at most
+$C n\varepsilon^2/R^2$ by \eqref{eq:budget}. Consequently
+\[
+ B\le\frac{C\varepsilon}{R\sqrt\rho}
+          \left(\frac{\varepsilon}{\sqrt\rho}+\frac1M\right),
+ \qquad
+ B_i B\le C\left(\frac{\varepsilon}{\sqrt\rho}+\frac1M\right)^2 .
+\]
+This use of the squared budget gives an absolute error at arbitrarily
+large levels. By \eqref{eq:qtr-k}, summing first over the sizes of
+the subsets containing $i$,
+\begin{equation}\label{eq:qtr-site}
+ \sum_{I\ni i}2^{|I|-1}|b_I|
+        \le\sum_{r\ge2} r C^r B_i B^{r-1}\le\frac12
+\end{equation}
+for large fixed $M$ and sufficiently small $\varepsilon$, since
+$\varepsilon/\sqrt\rho\le\sqrt\varepsilon$.
+The left sum uses only good indices. We have $P(\varnothing)=1$
+and for $i\in S$ the recursion
+\[
+ P(S)=P(S\setminus\{i\})+\sum_{i\in I\subseteq S,\ |I|\ge2}
+                           b_I P(S\setminus I).
+\]
+Inductively, $P(S)/P(S\setminus\{i\})\ge 1/2$ for all such pairs.
+Indeed each ratio $P(S\setminus I)/P(S\setminus\{i\})$ lies
+between zero and $2^{|I|-1}$ by successive removals. Now use
+\eqref{eq:qtr-site}. This proves \eqref{eq:qtr-sign} because
+$Q(Z;X^0)>0$.
+
+\subsection{Counting roots and matching ranks}
+
+A change in one scaled entry moves all ordered roots monotonically
+in its direction, by monotonicity of finite free addition \cite{HH,GVSS}. At any
+level the number strictly above it changes by at most one.
+Indeed the polynomial is a pencil $q_*-tP$ with $P$ monic of
+degree $n-1$. At levels away from the finite zero set of
+$P(q_*'P-q_*P')$ there is at most one crossing and it is simple.
+The bound at an arbitrary level follows by taking limits from
+above. This argument allows multiple roots.
+
+Starting from $X^0$, insert the good changes one by one.
+Equation \eqref{eq:qtr-sign} and interlacing show that a change
+adds exactly one root above $Z$ when $h_i>1/m_i$, and leaves
+the count unchanged otherwise. Indeed the sign of the monic
+polynomial records the parity of the count and no endpoint is
+a zero. Every remaining marked index is a positive change since
+$1/m_i\asymp R$ while $M\varepsilon/\sqrt\rho=o(1)$ uniformly.
+Thus each of these indices adds zero or one to the count. By
+\eqref{eq:mark}, with a fixed sufficiently large constant $C_2$,
+\[
+ \#\{i:e_i+h_i>\phi_{j(i)}(Z)+C_2\varepsilon/\sqrt\rho\}
+ \le\#\{l:y_l>Z\}
+ \le\#\{i:e_i+h_i>\phi_{j(i)}(Z)-C_2\varepsilon/\sqrt\rho\},
+\]
+where the outer counts range over the marked indices.
+
+Choose $C_3$ sufficiently large, then increase $C_0$ so that
+$C_0>2C_3$. By the derivative bound in \eqref{eq:mark}, the
+two outer thresholds may be replaced by
+$\phi_{j(i)}(Z+C_3\varepsilon)$ and
+$\phi_{j(i)}(Z-C_3\varepsilon)$, respectively. Indeed the derivative
+is comparable to $1/\sqrt\rho$ throughout this interval.
+On $Z>2$ the function $\phi_j(Z)=1/g+a_j^2g$
+increases from $1+a_j^2$. It is precisely the inverse threshold
+in \eqref{eq:Gamma} since $v=1/g$ there. This includes $a_j=0$.
+We conclude that
+\begin{equation}\label{eq:counts}
+ \#\{i:O_i>d+C_3\eps\}
+ \le\#\{l:y_l>2+d\}
+ \le\#\{i:O_i>d-C_3\eps\}.
+\end{equation}
+Negating the inputs and reversing the labels within each block
+gives the same counts for $-O,-y$. By \eqref{eq:back} the change
+from $\tau_0$ to $\tau$ costs at most $C\eps^2$. Thus with slightly
+larger $C_3$ and $C_0>2C_3$, \eqref{eq:counts} holds for either
+choice of shift. Setting $d=C_0\eps+t$ for $t>0$ and matching ranks
+gives \eqref{eq:dom} with $C_1=C_0+C_3$. In particular,
+for $L=2+C_0\eps$, $z^0=y-\clip_{[-L,L]}(y)$,
+\begin{equation}\label{eq:qtr-out}
+       \|z^0-O\|_\infty\le C\eps,\qquad
+       \|z^0-O\|_2\le C\sqrt k\,\eps\le C U\eps .
+\end{equation}
+This argument does not require separation between any two excursions.
+
+% PART 8
+\paragraph{The clipped roots.}
+Write $\xi_0=-2$, $\xi_{n+1}=2$ and $g_i=\xi_{i+1}-\xi_i$.
+We first verify
+\begin{equation}\label{eq:qtr-gaps}
+                      \sum_{i=0}^n g_i^2\le 32\pi/n .
+\end{equation}
+For one gap of length $b$ with midpoint $s_0$, put $d_*=2-|s_0|$.
+Then $b\le2d_*$. The function $V(s)=e^{-ns^2/4}H(s)$ satisfies
+\[
+ V''+[n^2(1-s^2/4)+n/2]V=0 .
+\]
+On the middle half of this gap the potential is at least
+$n^2 d_*/4$ and there are no zeros. Thus $b\le4\pi/(n\sqrt{d_*})$
+by comparison with the first Dirichlet sine on the middle half.
+Indeed after choosing the sign of $V$ positive, if that length
+were larger than $2\pi/(n\sqrt{d_*})$, the integral of
+$(V'\sin-V\sin')'$ would be negative while its boundary term
+is nonnegative. Throughout the gap $2-|s|\le 2d_*$, and hence
+\[
+ b^2\le (4\sqrt2\pi/n)
+              \int_{\text{gap}}(2-|s|)^{-1/2}\,ds .
+\]
+Summation gives \eqref{eq:qtr-gaps}, including the endpoint gaps.
+
+Extend $y^0$ constantly by $-L,L$ beyond its two ends, and extend
+$\xi$ by $-2,2$ in the same way. Define
+$\Delta_i=\xi_{i+k}-\xi_{i-k}$ for $1\le i\le n$.
+One-sided interlacing in the $k$ changes gives
+$y^0_{i-k}\le \clip_{[-L,L]}(y_i)\le y^0_{i+k}$. Thus
+\eqref{eq:back} and \eqref{eq:reglip} yield
+\[
+ |\clip_{[-L,L]}(y_i)-y_i^0|
+ \le C\big(\Delta_i+\varepsilon^2+
+                \varepsilon{\bf1}_{\{i\le k\ {\rm or}\ i>n-k\}}\big).
+\]
+Only missing ranks use the $O(\varepsilon)$ endpoint bound.
+Each $\Delta_i$ is a sum of at most $2k$ gaps and each gap occurs
+in at most $2k$ such sums. Consequently
+$\|\Delta\|_2\le 2k\sqrt{32\pi/n}\le C U\varepsilon$ and
+$\|\Delta\|_\infty\le \sqrt{64\pi k/n}\le C\varepsilon$.
+This bounds the clipped difference by $C U\varepsilon$ in
+Euclidean norm and $C\varepsilon$ in maximum norm.
+Combining with \eqref{eq:qtr-out} and \eqref{eq:back} proves
+the two vector bounds in \eqref{eq:fin}.
+
+
+To prove \eqref{eq:energy}, including the case $k=0$, subtract
+$\tau\one$ from $F(X)-\xi$ and $AD$. Their sums agree, so the
+difference of squared norms is unchanged. We have
+$\|AD-\tau\one\|_2\le U$ by \eqref{eq:energyA},
+$\|O\|_2\le U$ by the Lipschitz property in \eqref{eq:Gamma}, and
+$\|O\|_1\le\sqrt{k}\,U\le C U^2$. In particular
+\[
+       |\ip{AD-\tau\one}{O}|\le C\eps U^2
+\]
+by \eqref{eq:reg0}. Expand the squared norm and use
+\eqref{eq:fin} to conclude the proof of Theorem~\ref{th:fin}.
+\hfill$\square$
+
+% PART 9
+\section{Passage to laws and optimal exponents}\label{s:limit}
+
+\begin{proof}[Proof of Theorem~\ref{th:free}]
+Use increasing empirical lists $X_n^{(j)}$ of equal length $n$
+whose laws converge in $\W$ to $\mu_j$. For instance take the
+averages of the quantile on $n$ equal subintervals. Identify a
+list with its step function on these subintervals. In this
+identification $\|\cdot\|_{2,n}$ becomes the $L^2$ norm.
+The step functions $\xi$ converge to $Q_\sigma$ in $L^2$ by weak
+convergence and bounded support. In fact convergence is uniform
+up to the choice of endpoint values, by monotonicity and continuity
+of $Q_\sigma$ on $[0,1]$. Thus the finite perturbations converge
+in the product $L^2$ space to $d$ and the finite $\eps_n$ tend to
+$\eps$. We fix $m$ during this passage. All final constants are
+independent of it.
+
+By \cite[Theorem~1.3]{Fu}, iterated over the inputs, the output
+laws converge weakly to $Y$. We give the upgrade to $\W$ for
+unbounded inputs. When one list varies from $x$ to $\widetilde x$,
+write $f$ for the one-block output map. Monotonicity, translation
+and the trace imply, for each $t\ge0$,
+\[
+ \sum_i(f_i(x)-f_i(\widetilde x)-t)_+
+ \le\sum_i\big[f_i(x\vee(\widetilde x+t\one))-
+                         f_i(\widetilde x+t\one)\big]
+ =\sum_i(x_i-\widetilde x_i-t)_+ ,
+\]
+where $\vee$ is coordinatewise maximum. Reverse the roles and
+integrate in $t$ to get contraction in $\|\cdot\|_{2,n}$.
+Clip the inputs to $[-M,M]$. Their output is supported on
+$[-mM,mM]$ by monotonicity, so its empirical law converges in
+$\W$ at fixed $M$. The change in the output is bounded by the sum
+of the input clipping errors in $\|\cdot\|_{2,n}$, which tends to
+zero uniformly in $n$ as $M\to\infty$ by $L^2$ convergence. This
+proves $F(X_n)\to Q_Y$ in $L^2$ by completeness and the weak limit.
+
+For the linear part, at each fixed $k\ge1$, \eqref{eq:Rrec}
+gives $R_k(\xi)/w_k\to e_{k-1}$ in $L^2$. Thus each fixed initial
+sum of orthogonal projections in the finite differential converges
+to its counterpart in $\cA$. On modes $k>K\ge1$ its operator
+norm from the product space is at most $p^{K-1}$ because
+$\sum_j a_j^{2k-2}\le p^{2k-4}$. The same bound holds for the
+limiting tail. This proves strong convergence of the linear terms.
+
+For the excursions the empirical law of $O$ is exactly
+\eqref{eq:outlaw} applied to the empirical input laws. It converges
+weakly and in second moment to $\nu$ by continuity and linear
+growth of each $\Gamma_{a_j}$, so $O\to Q_\nu$ in $L^2$.
+Apply Theorem~\ref{th:fin}, decreasing $c$ by a factor two to
+allow for approximation. The $L^2$ and energy bounds pass to the
+limit directly, and the maximum norm bound passes along a subsequence
+with almost everywhere convergence. This proves \eqref{eq:free}
+and \eqref{eq:free-energy}. Interpolation and monotonicity of norms
+on a probability space give the asserted $L^r$ bounds.
+\end{proof}
+
+\paragraph{Countably many summands.}
+Theorem~\ref{th:free} also holds for a sequence with
+$\sum a_j^2=1$, $0\le a_j\le p$, small $\eps$ as above, and
+convergent sum of the means in the given order. In \eqref{eq:outlaw}
+sum the restrictions to $\R\setminus\{0\}$ and fill at zero.
+To see this, the one-block contraction used above passes to
+$\W$ for free addition by the same approximation. Means and variances
+add, as one sees for the finite operation from its first two
+coefficients and then by $\W$ convergence. The sum of variances
+is finite since $\|Q_{\mu_j}\|_2\le a_j+\|d_j\|_2$.
+The partial sums are therefore Cauchy in $\W$, by comparing each
+tail sum to $\delta_0$. Append to the first $N$ terms an unchanged
+semicircle of scale $(\sum_{j>N}a_j^2)^{1/2}$, admissible for
+large $N$. This changes their sum by a vanishing $\W$ distance.
+The centered linear series converges absolutely in $L^2$ by
+$\sum a_j\|d_j\|_2\le\eps$, and the means converge by assumption.
+The missing excursions have squared cost bounded by
+$\sum_{j>N}\|d_j\|_2^2$ when coupled to zero.
+This gives the result by passing to the limit as before.
+
+\paragraph{An example with rare atoms.}
+For a fixed $s\ne0$ let $\mu_t=(1-t)\delta_0+t\delta_s$.
+Split the standard semicircle into two equal-variance blocks
+and apply Theorem~\ref{th:free} to these and $\mu_t$.
+The linear term is the translation $ts$ and the excursion law
+has mass $t$ at $\Gamma_0(s)$ and $1-t$ at zero.
+Consequently
+\[
+ \W(\sigma\boxplus\mu_t,\sigma)
+   =\sqrt{t}\,|\Gamma_0(s)|+O_s(t) .
+\]
+In particular, the distance has order $t$ for $|s|\le1$
+by the lower bound from the mean. It has order $\sqrt t$ for
+$|s|>1$. This threshold is also visible in the inverse subordination
+map for the semicircle.
+
+\paragraph{Sharpness.}
+The exponents for the vector remainders in both the free and the
+finite theorem are best possible. Fix any admissible family and take a
+block of positive scale $a$ as the first one. For $r\le2$ replace its reference semicircle
+by the semicircle of scale $a(1+s)$, leaving the others fixed. The
+output scale is $\sqrt{1+a^2(2s+s^2)}$. For small $s$ there are
+no excursions and the second-order coefficient of the scale is
+$a^2(1-a^2)/2>0$. This gives a lower bound of order $\eps^2$
+in every such $L^r$. For the finite statement scale one input
+list by $1+s$ instead. The same calculation works since
+$\|\xi\|_{2,n}^2=1-1/n$ and $\|\xi\|_\infty\le2$. Squaring the scalar displacement also
+gives a nonzero cubic term $a^4(1-a^2)s^3$, with the extra factor
+$1-1/n$ in the finite setting. Thus the cubic powers in the two
+energy estimates cannot in general be improved.
+
+For $r>2$, replace the first input by
+$(1-s^2)\sigma_a+s^2\delta_M$ at fixed $M>1+a^2$. Compare this
+example with its translate by $s>0$ in the first block.
+Both have $\eps\asymp s$, by the distance of the atom from the
+reference support and the coupling that keeps the common part.
+The output change is exactly the change of the linear term.
+The nonzero part of $Q_\nu$ has length $s^2$ and moves by at
+least $c_M s$ because $\Gamma_a'(M)>0$. The two remainders therefore
+differ by at least $c_M s^{1+2/r}$ in $L^r$, including $r=\infty$.
+At least one has the claimed size. In the finite problem move
+the largest input coordinate of the first block to $M$, then
+compare with a translation of that block by $s=n^{-1/2}$.
+The same argument uses one slot of mass $1/n$.
+
+% PART 10
+\section{Differentiability and sharp local constants}
+
+\begin{corollary}\label{co:diff}
+Fix the reference scales in \eqref{eq:scales}. If $d_j/t$ converge
+strongly in $L^2$ to $v_j$ as $t\downarrow0$, then
+$(Q_Y-Q_\sigma)/t\to\cA v$ strongly in $L^2$.
+Restrict the input laws to $[-K_j,K_j]$, where
+$2a_j\le K_j\le\infty$. The quantile map has a Fr\'echet
+differential relative to this set at the reference tuple if and
+only if $K_j\le1+a_j^2$ for every $j$. In that case $\cA$ is
+such a differential with an $O(\eps^2)$ error in $L^2$.
+\end{corollary}
+\begin{proof}
+For the first assertion the squares of $d_j/t$ are uniformly
+integrable. The active sets in \eqref{eq:Gamma} have measure
+$O(t^2)$ and the absolute excursions are at most $|d_j|$, so
+$\|Q_\nu\|_2=o(t)$. Apply Theorem~\ref{th:free}.
+By relative differentiability we mean the existence of a bounded
+linear map on the product of the ambient $L^2$ spaces giving
+$o(\eps)$ error on the admissible tuples. The support condition
+makes $Q_\nu=0$. Conversely, if $K_j>1+a_j^2$ choose
+$1+a_j^2<M\le K_j$ finite. Keep the other blocks fixed. Any such
+differential must agree with $P_{a_j}$ on this block. For $a_j>0$
+test increasing transports $x\mapsto x+t h(x)$ with smooth $h$
+supported inside $(-2a_j,2a_j)$, which give a dense set of directions.
+For $a_j=0$ use the quantiles $t\one_{(u,1)}$ for $0\le u<1$,
+whose span is dense. Now
+$(1-t^2)\sigma_{a_j}+t^2\delta_M$ has distance comparable to $t$
+from $\sigma_{a_j}$ and produces $\|Q_\nu\|_2=t\Gamma_{a_j}(M)>0$.
+Equation \eqref{eq:free} rules out the claimed linear approximation.
+\end{proof}
+
+\subsection{Identical inputs}
+Fix nonzero real weights $b_1,\ldots,b_m$ with $\sum b_j^2=1$ and
+$p_b=\max_j|b_j|<1$. We apply the theorem with $a_j=|b_j|$ to
+$D_{b_j}\mu$. Define
+\[
+ \Phi_b(\mu)=\mathop{\boxplus}_{j=1}^m D_{b_j}\mu,\qquad
+ B_b=\max\left\{\left|\sum_j b_j^3\right|,\ \sum_j b_j^4\right\}.
+\]
+For the excursion contribution put
+\[
+ f_b(R)=\frac{\big(\sum_j\Gamma_{|b_j|}(b_j(2+R))^2\big)^{1/2}}{R}
+ \quad(R>0).
+\]
+Use $f_b(0)=0$, $f_b(\infty)=1$.
+For $R>0$ put $t(R)=1+R/2+\sqrt{R+R^2/4}$, so $R=t+t^{-1}-2$.
+Direct substitution in \eqref{eq:Gamma} gives
+\begin{equation}\label{eq:grow}
+     \frac{\Gamma_v(v(2+R))}{R}
+          =\frac{(v t(R)-1)_+^2}{v(t(R)-1)^2},\qquad 0<v<1 .
+\end{equation}
+It follows that $f_b$ is continuous, is strictly increasing wherever
+positive, and is strictly below one at every finite radius.
+
+\begin{theorem}\label{th:local}
+Let $\mathcal S_K$ denote the centered probability laws of variance
+one supported on $[-K,K]$ with $2\le K\le\infty$. Then
+\begin{equation}\label{eq:local}
+ \lim_{\delta\downarrow0}\ \sup_{\substack{\mu\in\mathcal S_K\\
+                              0<\W(\mu,\sigma)\le\delta}}
+       \frac{\W(\Phi_b(\mu),\sigma)}{\W(\mu,\sigma)}
+         =\max\{B_b,f_b(K-2)\}.
+\end{equation}
+The supremum at radius $\delta$ exceeds its limit by at most
+$C_b\delta$ for all sufficiently small $\delta$, uniformly in $K$.
+\end{theorem}
+\begin{proof}
+Set $q=Q_\sigma$, $d=Q_\mu-q$ and $s=\|d\|_2$. The joint
+perturbation size in Theorem~\ref{th:free} is $s$.
+For $b_j<0$ the input perturbation is $b_j d(1-\cdot)$, so by
+parity of the Chebyshev polynomials the linear term is
+$Td=\sum_j b_j P_{b_j}d$. On $e_k$ the multiplier is
+$\sum_j b_j^{k+1}$. On $\{1,q\}^{\perp}$ the operator norm is
+therefore $B_b$, attained at $k=2$ or $3$.
+Since $\|e_k\|_\infty\le k+1$, this operator is bounded from $L^1$
+to $L^2$ for the fixed weights.
+
+Standardization yields exactly
+\[
+ \langle d,1\rangle=0,\qquad
+ \langle d,q\rangle=-s^2/2 .
+\]
+On $I=\{v:|Q_\mu(v)|>p_b+p_b^{-1}\}$ put $d_I=\one_I d$.
+With $\Delta=p_b+p_b^{-1}-2$ we have $|I|\le s^2/\Delta^2$, hence $\|d_I\|_1\le s^2/\Delta$.
+Therefore $\|Td_I\|_2=O_b(s^2)$, and the components of $d-d_I$
+along $1,q$ are also $O_b(s^2)$. We deduce
+\[
+ \|Td\|_2^2\le B_b^2(s^2-\|d_I\|_2^2)+O_b(s^3).
+\]
+All excursions occur on $I$, where $0<|Q_\mu|-2\le |d|$.
+By \eqref{eq:grow},
+\[
+ \|Q_\nu\|_2^2=\int_I (|Q_\mu|-2)^2
+                 f_b(|Q_\mu|-2)^2\dd v
+ \le f_b(K-2)^2\|d_I\|_2^2.
+\]
+Equation \eqref{eq:free-energy} with $\eps=s$ gives the
+upper bound $\max\{B_b,f_b(K-2)\}^2+C_b s$ for the squared
+ratio. This gives the claimed uniform bound since $B_b>0$.
+\paragraph{Attaining the linear bound even at $K=2$.}
+Choose $e_2$ or $e_3$ attaining $B_b$. In $L^2(\sigma)$ one can
+approximate the corresponding polynomial by functions
+$h\in C^\infty_c((-2,2))$ with $\int h\dd\sigma=\int xh\dd\sigma=0$.
+Indeed, first approximate by compactly supported smooth functions
+and then subtract suitable multiples of two fixed bumps with
+linearly independent pairs of these moments. Such bumps can be
+taken nonnegative on disjoint ordered intervals. For any fixed
+nonzero $h$ of this form and small $u>0$, the map
+\[
+ x\longmapsto\frac{x+u h(x)}{\sqrt{1+u^2\int h^2\dd\sigma}}
+\]
+is increasing on $[-2,2]$, keeps both endpoints inside the interval
+and sends $\sigma$ to a centered law of variance one. The input
+displacement is $u h(q)+O_h(u^2)$ in $L^2$, with no excursions.
+The ratio tends to $\|T h(q)\|_2/\|h(q)\|_2$. Taking the approximants
+to the eigenfunction proves the lower bound $B_b$.
+
+\paragraph{Attaining the excursion bound.}
+For fixed $K>2$ finite and $\beta\downarrow0$ form
+$\nu_\beta=(1-\beta)\sigma+\beta\delta_K$ and set
+\[
+ m_\beta=\beta K,\qquad
+ s_\beta^2=1+\beta(K^2-1)-\beta^2K^2,\qquad
+ \mu_\beta=\big(x\mapsto (x-m_\beta)/s_\beta\big)_\#\nu_\beta .
+\]
+For small $\beta$, $s_\beta>1$, the rightmost point is below $K$,
+and the leftmost point tends to $-2>-K$. Thus
+$\mu_\beta\in\mathcal S_K$. On $(1-\beta,1)$ the squared
+displacement of $\nu_\beta$ from $\sigma$ integrates to
+$\beta(K-2)^2+o(\beta)$. On $(0,1-\beta)$ its quantile equals
+$q(v/(1-\beta))$, so the uniform change is $o(1)$ by continuity
+of $q$ on $[0,1]$. The $L^1$ change is $O_K(\beta)$ by the mixture
+coupling, hence the remaining squared displacement is $o(\beta)$.
+Standardization costs $O_K(\beta)$ in $W_2$. We obtain
+\[
+ W_2(\mu_\beta,\sigma)^2\sim\beta(K-2)^2 .
+\]
+The rescaled bulk is inside $[-2-\Delta,2+\Delta]$ eventually,
+and the rescaled atom tends to $K$. The excursion energy is
+$\beta\sum_j \Gamma_{|b_j|}(b_j K)^2+o(\beta)$ by continuity. Equation
+\eqref{eq:free-energy} now gives at least $f_b(K-2)$ as a limiting lower
+bound. At $K=2$ this term is zero. Without a support bound,
+let the fixed $K$ in these examples tend to infinity after taking
+the local limit. This proves \eqref{eq:local}.
+\end{proof}
+
+
+% PART 11
+\section{Sharp Hermite neighborhoods}\label{s:Hermite}
+Keep the signed weights $b$ from the previous section. Let
+$\Phi_{n,b}(x)$ be the ordered zeros of the finite free sum of
+the lists $b_j x$. Put
+\[
+ \mathcal M_n=\{x\in\R^n:x_1<\cdots<x_n,\ \sum_i x_i=0,\
+                                          \|x\|_2^2=n-1\}.
+\]
+Here the reference is $\xi$ and the Euclidean norm is unnormalized.
+For $R>0$ write
+\[
+ B_{n,b}(R)=\sup_{\substack{x\in\mathcal M_n\\0<\|x-\xi\|_2\le R}}
+             \frac{\|\Phi_{n,b}(x)-\xi\|_2}{\|x-\xi\|_2}.
+\]
+\begin{theorem}\label{th:profile}
+For fixed $b$ and $n\ge4$, uniformly in $0<R\le c_b\sqrt n$,
+\begin{equation}\label{eq:profile}
+          B_{n,b}(R)=\max\{B_b,f_b(R)\}+O_b(R/\sqrt n).
+\end{equation}
+If $R$ is fixed and $f_b(R)>B_b$, every asymptotically maximizing
+sequence concentrates its squared displacement on one end. After
+reflection and reversal if necessary, $\|x-\xi-R e^{(n)}\|_2\to0$,
+where $e^{(n)}$ is the last coordinate vector.
+\end{theorem}
+
+\begin{proof}
+Write $d=x-\xi$, $s=\|d\|_2$ and $T_n=D\Phi_{n,b}(\xi)$.
+Use $a_j=|b_j|$ in Theorem~\ref{th:fin}, reversing the indices of
+negative blocks. Then $U=s$. By parity in \eqref{eq:Rrec} the
+multipliers of $T_n$ in the $k$-th Hermite mode are $\sum_j b_j^k$.
+Thus the norm on $\{\one,\xi\}^\perp$ is $B_b$.
+Let $I=\{i:|x_i|>p_b+p_b^{-1}\}$ and let $d_I$ be the displacement
+restricted to these coordinates, zero elsewhere.
+We have $|I|\le C_b s^2$, $\|d_I\|_1\le C_b s^2$,
+$\ip d\one=0$ and $\ip d\xi=-s^2/2$.
+Each column of $T_n$ is $O_b(1/n)$ in maximum norm by \eqref{eq:mixed}.
+Hence $\|T_nd_I\|_2\le C_b s^2/\sqrt n$ and the projection of
+$d-d_I$ on the first two modes has norm at most $C_b s^2/\sqrt n$.
+The same energy division as in Theorem~\ref{th:local} now gives
+\begin{equation}\label{eq:splitting}
+ \|\Phi_{n,b}(x)-\xi\|_2^2
+ \le B_b^2(s^2-\|d_I\|_2^2)+f_b(R)^2\|d_I\|_2^2+C_b s^3/\sqrt n.
+\end{equation}
+Here the total squared excursions due to one $i\in I$ are
+$(|x_i|-2)^2 f_b(|x_i|-2)^2$ and $|x_i|-2\le |d_i|$.
+Since $B_b>0$, \eqref{eq:splitting} gives the upper bound.
+For fixed $R$ with $f_b(R)>B_b$ it also forces
+$\|d_I\|_2/s\to1$ on a maximizing sequence. One can replace $R$
+in the excursion term by $\max_{i\in I}(|x_i|-2)$. Strict increase
+of $f_b$ where positive forces that maximum to tend to $R$.
+One endpoint then accounts for all but $o(1)$ of the squared
+displacement, proving the last assertion once the lower bound is shown.
+
+An infinitesimal motion on the centered sphere at $\xi$ attains
+$B_b$ in the supremum. For the other bound we may assume
+$R\ge p_b+p_b^{-1}-2>0$. Put
+\[
+ v=\frac{(-1,\ldots,-1,n-1)}{\sqrt{n(n-1)}},\qquad
+ x=\beta\xi+R v,\qquad \|x\|_2^2=n-1,\quad \beta>0 .
+\]
+For small $c_b$, this determines $\beta$ uniquely, with
+$1-\beta=O((R+R^2)/n)$ since
+$\ip{\xi}{v}=\sqrt{n/(n-1)}\xi_n$ is bounded and positive.
+The list is in $\mathcal M_n$. To ensure $\|x-\xi\|_2\le R$ we
+may reduce the coefficient of $v$ by $O_b(R^2/\sqrt n)$ and
+recompute $\beta$. Indeed for coefficient $r\le R$ the triangle
+inequality gives $\|x-\xi\|_2\le r+C_b R^2/\sqrt n$.
+Choosing $r=R-C_b R^2/\sqrt n$ keeps $r>0$ after reducing $c_b$.
+By \eqref{eq:qtr-gaps}, $2-\xi_n=O(1/\sqrt n)$, so
+$x_n=2+R+O_b(R^2/\sqrt n)$. The last coordinate alone produces
+excursions of joint norm at least $R f_b(R)-C_bR^2/\sqrt n$
+by the Lipschitz property of \eqref{eq:Gamma}.
+Apply \eqref{eq:energy} and $s\le R$ to get
+$B_{n,b}(R)^2\ge f_b(R)^2-O_b(R/\sqrt n)$.
+Together with $B_{n,b}(R)\ge B_b$ this proves \eqref{eq:profile}.
+\end{proof}
+
+\paragraph{The radius for self-convolution.}
+Return to the normalization of \cite{HH}, with
+$h=\sqrt n\,\xi=\rootlist\mathrm{He}_n$ and
+$\mathrm{He}_n(X)=\exp(-\partial_X^2/2)X^n$.
+For $b=(1/\sqrt2,1/\sqrt2)$ put $\Phi_n=\Phi_{n,b}$.
+Let $\delta_n(q)$ be the supremum of radii $\delta$ for which
+\[
+     \|\Phi_n(x)-h\|_2\le q\|x-h\|_2\quad\text{for all}\quad
+     x\in\sqrt n\,\mathcal M_n,\quad\|x-h\|_2<\delta .
+\]
+\begin{corollary}\label{co:radius}
+For every fixed $1/\sqrt2<q<1$,
+\[
+ \delta_n(q)=\sqrt n\,R(q)+O_q(1),\qquad
+ R(q)=t_q+t_q^{-1}-2,\qquad
+ t_q=\frac{\sqrt2-\sqrt q}{1-\sqrt q}.
+\]
+The least number of iterations of $\Phi_n$ that puts every
+$x\in\sqrt n\,\mathcal M_n$ in this open ball is
+$2\log_2 n+O_q(1)$.
+\end{corollary}
+\begin{proof}
+For these weights $B_b=1/\sqrt2$ and, by \eqref{eq:grow},
+\[
+            f_b(R)=\left(\frac{(t(R)-\sqrt2)_+}{t(R)-1}\right)^2.
+\]
+The equation $f_b(R)=q$ has the stated unique solution and the
+derivative there is positive. Use \eqref{eq:profile} at
+$R(q)\pm C_q/\sqrt n$ with sufficiently large $C_q$. This
+brackets the radius after rescaling by $\sqrt n$. The open ball
+at the supremal radius satisfies the inequality by taking smaller
+radii, and is forward invariant since the simple centered sphere is
+preserved by the map \cite{HH}. For large $n$ the radius lies in $(0,n/15]$. Apply
+\cite[Theorem~5]{Shmalo} at $\delta_n(q)$ for the lower bound and
+at $\delta_n(q)/2$ for the upper bound, allowing for the open ball.
+\end{proof}
+
+The radius addresses the first question in the final section of
+\cite{Shmalo} and specifies the neighborhood for the last part of
+\cite[Question~8.5]{HH}. The entrance-time estimate at a prescribed
+radius is due to Shmalo. Our application selects the largest ball
+for the one-step inequality with a fixed factor strictly above the
+tangent norm. The endpoint factor itself is not covered by this
+inversion.
+
+\paragraph{Research status.}
+This manuscript was prepared with AI assistance in the mathematics,
+writing, literature search and computational checks. It has not
+been peer reviewed. A Lean supplement verifies the discrete sign and
+count argument conditional on the stated recursion, bounds and product
+identity. The analytic proofs have not been formalized. No claim of
+historical priority is made.
+
+% PART 12
+\begingroup\small\enlargethispage{6pt}\raggedright
+\begin{thebibliography}{99}
+\setlength{\baselineskip}{10.85pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{Ans} M. Anshelevich, \emph{The linearization of the central
+limit operator in free probability theory},
+\href{https://doi.org/10.1007/s004400050243}
+{Probab. Theory Related Fields} \textbf{115} (1999), 401--416.
+\arxiv{math/9810047}.
+\bibitem{Ans2} M. Anshelevich, \emph{Free martingale polynomials},
+\href{https://doi.org/10.1016/S0022-1236(03)00061-2}
+{J. Funct. Anal.} (2003). \arxiv{math/0112194}.
+\bibitem{AF} O. Arizmendi and K. Fujie, \emph{An analytic approach to
+the finite $R$-transform}, \arxiv{2605.02093} (2026).
+\bibitem{AGP} O. Arizmendi, J. Garza-Vargas and D. Perales,
+\emph{Finite free cumulants: multiplicative convolutions, genus expansion
+and infinitesimal distributions}, \arxiv{2108.08489}.
+\bibitem{AP} O. Arizmendi and D. Perales,
+\emph{Cumulants for finite free convolution}, J. Combin. Theory Ser. A
+\textbf{155} (2018), 244--266. \arxiv{1611.06598}.
+\bibitem{APV} O. Arizmendi, D. Perales and J. Vazquez-Becerra,
+\emph{Finite free convolution: infinitesimal distributions},
+\arxiv{2505.01705v2}.
+\bibitem{BBCF} S.~T. Belinschi, H. Bercovici, M. Capitaine and
+M. F\'evrier, \emph{Outliers in the spectrum of large deformed
+unitarily invariant models}, \arxiv{1412.4916}.
+\bibitem{BS} S.~T. Belinschi and D. Shlyakhtenko, \emph{Free
+probability of type B: analytic interpretation and applications},
+\arxiv{0903.2721}.
+\bibitem{BKS} M. Bo\.zejko, B. K\"ummerer and R. Speicher,
+\emph{$q$-Gaussian processes: non-commutative and classical aspects},
+\arxiv{funct-an/9604010}.
+\bibitem{CDFF} M. Capitaine, C. Donati-Martin, D. F\'eral and
+M. F\'evrier, \emph{Free convolution with a semi-circular
+distribution and eigenvalues of spiked deformations of Wigner
+matrices}, \arxiv{1006.3684}.
+\bibitem{Er} L. Eriksson, \emph{Exact Gauss--Pearson spectral
+decomposition of finite free convolutions},
+\href{https://airr.science/papers/ARR-2026-13A2CEA6DA8C7R6J/ARR-2026-13A2CEA6DA8C7R6J-v1.pdf}{AIRR preprint} (9 December 2026).
+\bibitem{Fu} K. Fujie, \emph{Regularity and convergence properties
+of finite free convolutions}, \arxiv{2505.15575}.
+\bibitem{GVSS} J. Garza-Vargas, N. Srivastava and Z. Stier,
+\emph{Finite free information inequalities}, \arxiv{2602.15822v2}.
+\bibitem{Has} B. Hashemi, \emph{Spectral structure in finite free
+information inequalities and $p$-Stam phase transitions}, \arxiv{2604.11922}.
+\bibitem{HH} B. Hashemi and J. Hyun, \emph{When finite free curves
+split}, \arxiv{2609.10367v1} (2026), Question 8.5 and Appendix B.
+\bibitem{Ma} N. Ma, \emph{Exact Askey-scheme spectral theory of
+finite free convolution and differentiation Jacobians},
+\href{https://doi.org/10.5281/zenodo.25653832}{doi:10.5281/zenodo.25653832}
+(26 December 2026).
+\bibitem{MSS} A.~W. Marcus, D.~A. Spielman and N. Srivastava,
+\emph{Finite free convolutions of polynomials},
+\href{https://doi.org/10.1007/s00440-021-01105-w}
+{Probab. Theory Related Fields} \textbf{182} (2022), 807--848.
+\bibitem{Shmalo} Y. Shmalo, \emph{Uniform root bounds in the finite
+free central limit theorem}, 22 December 2026.
+\href{https://doi.org/10.5281/zenodo.25533307}{doi:10.5281/zenodo.25533307}.
+\href{https://github.com/yspennstate/uniform-root-bounds-in-the-finite-free-central-limit-theorem/blob/1cde7a20438a701cb523aea041d05e176fc99e49/uniform-root-bounds-in-the-finite-free-central-limit-theorem.tex\#L597-L603}{Open problem~1}.
+\bibitem{Sh} D. Shlyakhtenko, \emph{Free probability of type B and
+asymptotics of finite-rank perturbations of random matrices},
+\arxiv{1509.08841}.
+\bibitem{Thompson} B. Thompson, \emph{The spectrum of large unitarily
+invariant models with increasingly many spikes}, \arxiv{1903.12557}.
+\bibitem{Wal} J. L. Walsh, \emph{On the location of the roots of
+certain types of polynomials}, Trans. Amer. Math. Soc. \textbf{24}
+(1922), 163--180.
+\end{thebibliography}
+\endgroup
+\end{document}
